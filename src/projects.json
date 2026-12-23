@@ -1,5 +1,26 @@
 [
   {
+    "name": "Verlies",
+    "techTags": ["C", "Palm OS"],
+    "shortDescription": {
+      "en": "Roguelike for Palm OS",
+      "de": "Roguelike für Palm OS"
+    },
+    "description": {
+      "en": "A small roguelike for the Palm IIIxe, written in C.\nIn the browser it runs in the CloudpilotEmu emulator.",
+      "de": "Ein kleines Roguelike für den Palm IIIxe, geschrieben in C.\nIm Browser läuft es im Emulator CloudpilotEmu."
+    },
+    "play": "/web/verlies/",
+    "hasPreview": true,
+    "images": 2,
+    "downloads": [
+      {
+        "platform": "Palm OS",
+        "link": "/web/verlies/verlies.prc"
+      }
+    ]
+  },
+  {
     "name": "UnityEvent-Graph",
     "techTags": ["Unity", "C#"],
     "shortDescription": {
