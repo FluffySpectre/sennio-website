@@ -1,12 +1,23 @@
 <?php
 
-// steam api key
-$apiKey = "STEAM_API_KEY";
-// steam id
-$steamId = "STEAM_ID";
+// Read the file next to this script, even when cron runs from another directory.
+$config = @parse_ini_file(__DIR__ . "/.env", false, INI_SCANNER_RAW);
+$apiKey = $config["STEAM_API_KEY"] ?? "";
+$steamId = $config["STEAM_ID"] ?? "";
+$minRecentPlaytime = filter_var(
+    $config["MIN_RECENT_PLAYTIME"] ?? null,
+    FILTER_VALIDATE_INT,
+    ["options" => ["min_range" => 0]]
+);
 
-// minimum recent playtime in minutes to consider a game
-$minRecentPlaytime = 30;
+if (
+    !is_string($apiKey) || trim($apiKey) === "" ||
+    !is_string($steamId) || !preg_match('/^[0-9]+$/D', $steamId) ||
+    $minRecentPlaytime === false
+) {
+    http_response_code(500);
+    die("Missing or invalid Steam configuration. Check .env against .env.example.");
+}
 
 // try to fetch the last played games from steam
 try {
@@ -17,12 +28,21 @@ try {
     die("Fetching last played games failed: " . $e->getMessage());
 }
 
+// Count all recent minutes, including short plays that don't make the shelf.
+$recentMinutes = array_column($lastPlayedGames, "recentPlaytime", "appID");
+$totalRecentMinutes = array_sum($recentMinutes);
+
 // if there are already saved games, check for new games, removed games
 // and sort the list
 $lastPlayedGames = updateLastPlayedGames($lastPlayedGames, $minRecentPlaytime);
 
+// The two-week window moves even when a game hasn't been played again.
+foreach ($lastPlayedGames as $index => $game) {
+    $lastPlayedGames[$index]["recentPlaytime"] = $recentMinutes[$game["appID"]] ?? 0;
+}
+
 // add a percentage playtime value to each game entry
-$lastPlayedGames = calculatePlaytimePercentage($lastPlayedGames, "recentPlaytime");
+$lastPlayedGames = calculatePlaytimePercentage($lastPlayedGames, "recentPlaytime", $totalRecentMinutes);
 $lastPlayedGames = calculatePlaytimePercentage($lastPlayedGames, "totalPlaytime");
 
 // save the complete list to disk
@@ -45,13 +65,12 @@ if (count($lastPlayedGames) > $maxGames) {
 }
 
 // strip the games information
-$lastPlayedGames = array_map(function ($g) {
-    $mostPlayedRecently = (int)$g["recentPlaytimePercentage"] >= 5;
+$lastPlayedGames = array_map(function ($g) use ($minRecentPlaytime) {
+    $eligible = $g["recentPlaytime"] > $minRecentPlaytime;
     return [
         "name" => $g["name"],
         "imageURL" => getLocalGameIconURL($g["appID"]),
-        "mostPlayedRecently" => $mostPlayedRecently
-        // "playtimePercentage" => $g["recentPlaytimePercentage"]
+        "mostPlayedRecently" => $eligible && (int)$g["recentPlaytimePercentage"] >= 5
     ];
 }, $lastPlayedGames);
 
@@ -61,7 +80,11 @@ save($lastPlayedGames, "last_played_games.json");
 // FUNCTIONS
 function getLastPlayedGames($apiKey, $steamId) {
     // the URL for the request to the Steam Web API for recently played games
-    $url = "https://api.steampowered.com/IPlayerService/GetRecentlyPlayedGames/v0001/?key=$apiKey&steamid=$steamId&format=json";
+    $url = "https://api.steampowered.com/IPlayerService/GetRecentlyPlayedGames/v0001/?" . http_build_query([
+        "key" => $apiKey,
+        "steamid" => $steamId,
+        "format" => "json"
+    ]);
 
     $response = fetchData($url);
 
@@ -112,7 +135,7 @@ function downloadFile($url, $localFilePath) {
 }
 
 // UPDATED FUNCTION
-function updateLastPlayedGames($lastPlayedGames, $minPlaytime = 30) {
+function updateLastPlayedGames($lastPlayedGames, $minPlaytime) {
     // load the saved games list from disk
     $saveFile = __DIR__ . "/save.json";
     if (!file_exists($saveFile)) {
@@ -215,11 +238,8 @@ function upscaleIcon($gameIcon, $targetPath) {
     upscaleImage($gameIcon, $targetPath, 400);
 }
 
-function calculatePlaytimePercentage($lastPlayedGames, $playtimeProperty) {
-    $totalPlaytime = 0;
-    foreach ($lastPlayedGames as $game) {
-        $totalPlaytime += $game[$playtimeProperty];
-    }
+function calculatePlaytimePercentage($lastPlayedGames, $playtimeProperty, $totalPlaytime = null) {
+    $totalPlaytime = $totalPlaytime ?? array_sum(array_column($lastPlayedGames, $playtimeProperty));
 
     // avoid division-by-zero if no games or totalPlaytime is 0
     if ($totalPlaytime <= 0) {

@@ -1,1 +1,5 @@
 Header add Access-Control-Allow-Methods: "GET,OPTIONS"
+
+<FilesMatch "^\.env(\.|$)">
+    Require all denied
+</FilesMatch>

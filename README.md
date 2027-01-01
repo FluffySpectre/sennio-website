@@ -4,9 +4,6 @@ The website for my personal projects.
 
 ![alt text](public/assets/projects/homeofsennio/homeofsennio_thumb.webp?raw=true "HomeOfSennio")
 
-It consists of plain HTML pages, made by a small Node.js script. There is no
-framework, and nothing to install except [Node.js](https://nodejs.org) 22 or newer.
-
 ## Commands
 
 | Command | What it does |
@@ -15,8 +12,6 @@ framework, and nothing to install except [Node.js](https://nodejs.org) 22 or new
 | `npm run build` | Writes the finished site into `build/` |
 | `npm run check` | Looks for broken links and missing content in `build/` |
 | `npm run test:e2e` | Runs the browser tests (needs `npm install` once) |
-
-Every push to `master` builds, checks and uploads the site.
 
 ## Where to find things
 
@@ -39,6 +34,17 @@ English (`/...`) and once in German (`/de/...`). Visitors automatically get the
 language of their browser (see `src/head.js`).
 
 ## How to ...
+
+### Configure the Steam backend
+
+Copy `backend/.env.example` to `backend/.env` and fill in `STEAM_API_KEY` and
+your numeric SteamID64 in `STEAM_ID`. Set `MIN_RECENT_PLAYTIME` to a nonnegative
+number of whole minutes. With the default of 30, a game needs more than 30
+minutes in the last two weeks to join the shelf or qualify for a star.
+
+The backend is deployed separately from the static site. Keep `.env` beside
+`fetch_steam_data.php` on the server and out of Git. Deploy `backend/.htaccess`
+with it and make sure the web server blocks HTTP access to `.env`.
 
 ### Add a project
 
@@ -75,5 +81,3 @@ Create a new file in `src/styles/` or `src/effects/`. All files there are used
 automatically, in alphabetical order. Effects run on every page, so first check
 whether the element you need exists.
 
-Pages should stay readable without JavaScript. This is what allows the
-[Wayback Machine](https://web.archive.org) to store them properly.
