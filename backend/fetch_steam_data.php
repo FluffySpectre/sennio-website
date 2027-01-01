@@ -11,8 +11,10 @@ $minRecentPlaytime = 30;
 // try to fetch the last played games from steam
 try {
     $lastPlayedGames = getLastPlayedGames($apiKey, $steamId);
-} catch (Exception $e) {
-    die($e);
+} catch (Throwable $e) {
+    // only output the message, the stack trace could expose the API key
+    http_response_code(500);
+    die("Fetching last played games failed: " . $e->getMessage());
 }
 
 // if there are already saved games, check for new games, removed games
@@ -65,12 +67,12 @@ function getLastPlayedGames($apiKey, $steamId) {
 
     // convert from JSON to object
     $jsonResponse = json_decode($response, true);
-    if (!is_array($jsonResponse)) {
+    if (!is_array($jsonResponse) || !isset($jsonResponse["response"])) {
         throw new Exception("No steam data");
     }
 
-    // add the URL to the games image
-    $games = $jsonResponse["response"]["games"];
+    // steam omits "games" if nothing was played within the last two weeks
+    $games = $jsonResponse["response"]["games"] ?? [];
 
     // filter out empty elements
     $games = array_filter($games, function ($g) {
@@ -80,7 +82,7 @@ function getLastPlayedGames($apiKey, $steamId) {
     $games = array_map(function ($g) {
         $appId = $g["appid"];
         $hash = $g["img_icon_url"];
-        $steamImageURL = "https://media.steampowered.com/steamcommunity/public/images/apps/$appId/$hash.jpg";
+        $steamImageURL = "https://shared.akamai.steamstatic.com/community_assets/images/apps/$appId/$hash.jpg";
         return [
             "appID" => $appId,
             "name" => $g["name"],
@@ -94,7 +96,8 @@ function getLastPlayedGames($apiKey, $steamId) {
 }
 
 function fetchData($url) {
-    $response = file_get_contents($url);
+    // suppress the PHP warning, it would output the URL including the API key
+    $response = @file_get_contents($url);
     if (!$response) {
         throw new Exception("Fetch Error!");
     }
@@ -173,8 +176,37 @@ function downloadGameIcon($game) {
     $gameIcon = __DIR__ . "/icons_original/" . $game["appID"] . ".jpg";
     $targetPath = __DIR__ . "/icons";
     if (!file_exists($gameIcon)) {
-        downloadFile($game["imageURL"], $gameIcon);
-        upscaleIcon($gameIcon, $targetPath);
+        // a missing or broken icon must not prevent the list from being updated
+        try {
+            downloadOriginalIcon($game, $gameIcon);
+            upscaleIcon($gameIcon, $targetPath);
+        } catch (Throwable $e) {
+            error_log("Icon for app " . $game["appID"] . " failed: " . $e->getMessage());
+            // remove the original, so the icon is retried on the next run
+            if (file_exists($gameIcon)) {
+                unlink($gameIcon);
+            }
+        }
+    }
+}
+
+function downloadOriginalIcon($game, $localFilePath) {
+    // save.json may still contain the old URL, which doesn't serve icons of newer games
+    $url = str_replace(
+        "https://media.steampowered.com/steamcommunity/public/images/apps/",
+        "https://shared.akamai.steamstatic.com/community_assets/images/apps/",
+        $game["imageURL"]
+    );
+    try {
+        downloadFile($url, $localFilePath);
+    } catch (Exception $e) {
+        // e.g. demos can use the icon of the full game, so look it up on the community page
+        $page = fetchData("https://steamcommunity.com/app/" . $game["appID"]);
+        $pattern = "~https://[a-z.]+\.steamstatic\.com/community_assets/images/apps/\d+/[0-9a-f]{40}\.jpg~";
+        if (!preg_match($pattern, $page, $matches)) {
+            throw new Exception("No icon found");
+        }
+        downloadFile($matches[0], $localFilePath);
     }
 }
 

@@ -3,6 +3,7 @@ name: Cypress Tests
 on:
   push:
     branches: ["master"]
+  pull_request:
 
 jobs:
   cypress-run:
@@ -26,9 +27,8 @@ jobs:
         run: npm ci
 
       - name: Cypress run
-        uses: cypress-io/github-action@v6
+        uses: cypress-io/github-action@v7
         with:
-          build: npm run build
           start: npm start
           browser: chrome
           wait-on: "http://localhost:3000"

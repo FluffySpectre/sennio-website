@@ -1,51 +1,19 @@
 {
   "name": "website",
-  "version": "2026.3",
+  "version": "2027.1",
   "private": true,
-  "overrides": {
-    "typescript": "^4.9.5"
-  },
-  "dependencies": {
-    "@testing-library/jest-dom": "^6.8.0",
-    "@testing-library/react": "^16.3.0",
-    "@testing-library/user-event": "^14.6.1",
-    "i18next": "^25.5.2",
-    "i18next-browser-languagedetector": "^8.2.0",
-    "localforage": "^1.10.0",
-    "match-sorter": "^8.1.0",
-    "react": "^19.1.1",
-    "react-dom": "^19.1.1",
-    "react-i18next": "^15.7.3",
-    "react-responsive-carousel": "^3.2.23",
-    "react-router-dom": "^7.9.1",
-    "react-scripts": "^5.0.1",
-    "web-vitals": "^5.1.0"
-  },
-  "devDependencies": {
-    "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
-    "@testing-library/cypress": "^10.1.0",
-    "cypress": "^15.2.0",
-    "start-server-and-test": "^2.1.0"
+  "engines": {
+    "node": ">=22"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "PUBLIC_URL=. react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "start": "node scripts/serve.mjs",
     "cy:open": "cypress open",
     "cy:run": "cypress run",
-    "test:e2e": "start-server-and-test start http://localhost:3000 cy:run"
+    "test:e2e": "node scripts/serve.mjs --run \"cypress run\""
   },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+  "devDependencies": {
+    "cypress": "^15.2.0"
   }
 }

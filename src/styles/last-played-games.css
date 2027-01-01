@@ -1,0 +1,351 @@
+/* A TV and a shelf full of cartridges */
+
+.LastPlayedGamesPage {
+  box-sizing: border-box;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 1.75rem 4rem;
+  overflow-x: clip;
+}
+
+/* The TV case and its two feet */
+.GameTV {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 1rem;
+  background: var(--col-3);
+  border-image-source: var(--frame-black);
+  box-shadow: inset 4px 4px var(--col-3-1), inset -4px -4px var(--col-2);
+  scroll-margin-top: calc(var(--header-height) + 1.25rem);
+}
+.GameTV::after {
+  content: "";
+  position: absolute;
+  inset: 100% 5% auto;
+  height: 1rem;
+  border-inline: 12px solid var(--col-1-1);
+  background: linear-gradient(90deg, var(--col-2) 6%, transparent 6% 94%, var(--col-2) 94%);
+  z-index: -1;
+}
+
+/* Tint the glass and the cartridge plastic with the game's own colors. */
+.GameScreen,
+.GameItem {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--col-1);
+  border-image-source: var(--frame-black);
+}
+.GameScreen::before,
+.GameItem::before {
+  content: "";
+  position: absolute;
+  inset: -3rem;
+  z-index: -1;
+  background: var(--icon) center / cover;
+  filter: blur(1.5rem) saturate(1.6);
+  clip-path: inset(3rem);
+}
+
+.GameScreen {
+  display: grid;
+  grid-template-columns: clamp(10rem, 18vw, 14rem) minmax(0, 1fr);
+  align-items: center;
+  align-self: stretch;
+  min-height: 12rem;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  padding: 1rem 2rem;
+  text-align: left;
+}
+.GameScreen::before {
+  opacity: 0.35;
+}
+.GameScreen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(transparent 75%, #0002 0) 0 0 / 100% 4px,
+    linear-gradient(120deg, #ffffff0d 22%, transparent 22%);
+  box-shadow: inset 0 0 0 4px #0005, inset 0 0 2rem #000b;
+}
+.GameScreenIcon {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+}
+.LatestLabel {
+  margin: 0 0 0.5rem;
+  color: var(--col-4-0);
+  font-size: 1.75rem;
+  line-height: 1.5rem;
+}
+.LatestLabel .PixelArrow {
+  margin-right: 0.625rem;
+}
+.GameTitle {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: normal;
+  line-height: 0.88;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+/* A quiet link, so the channel buttons stay the main controls. The padding
+   makes it easier to tap, the negative margin keeps it close to the title. */
+.SteamButton {
+  display: inline-block;
+  margin: -0.75rem 0;
+  padding: 0.75rem 0;
+  color: var(--col-4-0);
+  font-size: 1.75rem;
+  line-height: 1.5rem;
+  text-decoration: underline 2px;
+  text-underline-offset: 4px;
+}
+.SteamButton:hover {
+  color: var(--col-5);
+}
+.SteamButton[hidden] {
+  display: none;
+}
+/* An arrow pointing out of the page, drawn in 2px steps like .PixelArrow */
+.SteamIcon {
+  margin-left: 0.625rem;
+}
+.SteamIcon::before {
+  width: 12px;
+  height: 12px;
+  clip-path: path("M2 0h10v10h-2V2H2ZM8 2h2v2H8ZM6 4h2v2H6ZM4 6h2v2H4ZM2 8h2v2H2ZM0 10h2v2H0Z");
+}
+
+/* Channel display, buttons and speaker grille */
+.GameControls {
+  touch-action: manipulation; /* no zoom when tapping quickly, see gallery.css */
+}
+.GameControls:not([hidden]) {
+  margin: 0 0.75rem 0 1.75rem;
+  display: grid;
+  grid-template-columns: 3rem 3rem;
+  gap: 1.25rem;
+}
+.GameCounter {
+  grid-area: 1 / 1 / 2 / -1;
+  background: var(--col-1-1);
+  color: var(--col-4-0);
+  box-shadow: inset 4px 4px var(--col-1), 0 4px var(--col-3-1);
+  text-shadow: 0 0 8px #f8674280;
+  line-height: 2.75rem;
+  white-space: nowrap;
+}
+.GameControls button {
+  height: 3rem;
+}
+.GameControls::after {
+  content: "";
+  grid-column: 1 / -1;
+  height: 4.5rem;
+  background: repeating-linear-gradient(var(--col-1-1) 0 6px, var(--col-3-1) 6px 8px, transparent 8px 12px);
+}
+
+/* Each row ends with a shelf, even when the last row isn't full. */
+.GamesListContainer {
+  --row: 19.5rem;
+  --board: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  grid-auto-rows: var(--row);
+  column-gap: 1.25rem;
+  justify-items: center;
+  align-items: end;
+  margin-top: 1.25rem;
+  padding: 0 1rem;
+  background: linear-gradient(
+      transparent calc(100% - var(--board)),
+      var(--col-3-1) 0 calc(100% - var(--board) + 4px),
+      var(--col-3) 0 calc(100% - 6px),
+      var(--col-2) 0 calc(100% - 2px),
+      var(--col-1) 0
+    )
+    0 0 / 100% var(--row);
+}
+
+.GameItem {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 10rem;
+  height: 15.5rem;
+  /* The pixel frame extends 4px past the bottom of the button. */
+  margin: 0 0 calc(var(--board) + 4px);
+  padding: 1.25rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--col-3);
+  color: inherit;
+  font: inherit;
+  text-shadow: inherit;
+  transition: transform 0.15s steps(3);
+  scroll-margin-top: calc(var(--header-height) + 2rem);
+}
+/* Tiny copies of the icon blur into one flat color, dark enough for white text. */
+.GameItem::before {
+  background: var(--icon) 0 0 / 1rem;
+  filter: blur(1rem) saturate(1.6) brightness(0.6);
+  opacity: 0.5;
+  clip-path: inset(calc(3rem - 4px));
+}
+/* Molded edges, grip and insertion arrow */
+.GameItem::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, #0006 0 4px, #ffffff12 4px 8px) center 4px / 70% 8px no-repeat,
+    linear-gradient(#0006 0 0) center bottom 10px / 16px 4px no-repeat,
+    linear-gradient(#0006 0 0) center bottom 6px / 8px 4px no-repeat;
+  box-shadow: inset -4px -4px #0005, inset 4px 4px #ffffff24;
+}
+.GameItem .Icon {
+  /* Let the artwork shrink to leave room for longer titles. */
+  min-height: 0;
+  height: 7rem;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+  box-shadow: 0 0 0 4px #0005;
+}
+.GameItem .GameName {
+  flex: 1 0 auto;
+  width: 100%;
+  display: grid;
+  align-content: center;
+  padding-top: 0.75rem;
+  font-size: 1.5rem;
+  line-height: 1.375rem;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.MostPlayedTag {
+  position: absolute;
+  left: -1rem;
+  top: -1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  image-rendering: pixelated;
+}
+.GameItem:hover,
+.GameItem:focus-visible {
+  transform: translateY(-0.5rem);
+}
+.GameItem[aria-pressed="true"] {
+  transform: translateY(-1rem);
+  border-image-source: var(--frame-red);
+}
+.LastPlayedGamesPage :focus-visible {
+  outline: 3px solid white;
+  outline-offset: 5px;
+}
+
+/* Draw the new picture two rows of pixels at a time. */
+.Switching .GameScreenIcon {
+  animation: draw-picture 0.4s steps(16);
+}
+@keyframes draw-picture {
+  from { clip-path: inset(0 0 100%); }
+  to { clip-path: inset(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .GameItem {
+    transition: none;
+  }
+  .Switching .GameScreenIcon {
+    animation: none;
+  }
+}
+
+/* Move the controls under the glass on smaller screens. */
+@media (max-width: 899px) {
+  .LastPlayedGamesPage {
+    padding: 0 1rem 2.5rem;
+  }
+  .GameTV {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  /* Reserve room for wrapped titles so the buttons stay under the finger. */
+  .GameScreen {
+    min-height: 13.75rem;
+    padding-inline: 1.25rem;
+  }
+  .GameControls:not([hidden]) {
+    margin: 0;
+    grid-template-columns: 3rem 7rem 3rem 1fr;
+    align-items: center;
+  }
+  .GameCounter {
+    grid-column: 2;
+  }
+  .GameControls::after {
+    grid-column: 4;
+    height: 2.25rem;
+  }
+  .GamesListContainer {
+    padding: 0 0.5rem;
+  }
+}
+
+@media (max-width: 599px) {
+  .GameTV {
+    padding: 0.75rem;
+    gap: 1rem;
+  }
+  .GameScreen {
+    grid-template-columns: 32% minmax(0, 1fr);
+    gap: 0.875rem;
+    padding: 1rem 0.75rem;
+    min-height: clamp(11rem, 42vw, 13rem);
+  }
+  .LatestLabel {
+    font-size: 1.375rem;
+    line-height: 1.125rem;
+    margin-bottom: 0.25rem;
+  }
+  .LatestLabel .PixelArrow {
+    margin-right: 0.375rem;
+  }
+  .GameTitle {
+    font-size: clamp(2rem, 8vw, 2.75rem);
+    margin-bottom: 1rem;
+  }
+  .SteamButton {
+    font-size: clamp(1.25rem, 6.25vw, 1.5rem);
+  }
+  .SteamIcon {
+    margin-left: 0.375rem;
+  }
+  .GameControls:not([hidden]) {
+    gap: 1rem;
+    grid-template-columns: 2.75rem 6rem 2.75rem 1fr;
+  }
+  .GameControls button {
+    height: 2.75rem;
+  }
+  .GamesListContainer {
+    grid-template-columns: repeat(auto-fill, minmax(min(8.5rem, 45%), 1fr));
+  }
+}
+
+@media (max-width: 359px) {
+  .GameItem .Icon {
+    height: 6rem;
+  }
+  .GameScreen {
+    grid-template-columns: 28% minmax(0, 1fr);
+    gap: 0.625rem;
+    min-height: 12.5rem;
+  }
+}

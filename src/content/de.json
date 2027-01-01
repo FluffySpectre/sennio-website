@@ -1,0 +1,31 @@
+{
+  "siteName": "Sennio",
+  "greeting": "Hey, ich bin",
+  "siteDescription": "Hier findest Du einige meiner Games, Tools und anderer Projekte",
+  "menu": {
+    "open": "Menü",
+    "projects": "Projekte",
+    "lastPlayedGames": "Zuletzt gespielt",
+    "impressum": "Impressum"
+  },
+  "project": {
+    "play": "PLAY",
+    "download": "Download",
+    "previousImage": "Vorheriges Bild",
+    "nextImage": "Nächstes Bild"
+  },
+  "githubLink": "Weitere Projekte bei GitHub",
+  "games": {
+    "latest": "Zuletzt",
+    "previous": "Vorheriges Spiel",
+    "next": "Nächstes Spiel",
+    "mostPlayed": "In letzter Zeit viel gespielt",
+    "steam": "Auf Steam ansehen"
+  },
+  "lastPlayedGamesDescription": "Die Spiele, die ich zuletzt gespielt habe",
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "text": "Diese Seite gibt es nicht.",
+    "link": "Zu den Projekten"
+  }
+}

@@ -1,0 +1,59 @@
+/* Home page: the list of projects */
+
+.ProjectList {
+  box-sizing: border-box;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 1.75rem 3.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem 2rem;
+}
+
+/* One large project per row, two medium or three small ones */
+@media (min-width: 900px) {
+  .ProjectList {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .ProjectList > * {
+    grid-column: span 6;
+  }
+  .Project.medium,
+  .Project.small {
+    grid-column: span 3;
+  }
+}
+@media (min-width: 1100px) {
+  .Project.small {
+    grid-column: span 2;
+  }
+}
+
+/* The last entry, which leads to GitHub */
+.MoreProjects {
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background-color: var(--col-1);
+  color: var(--col-5);
+}
+.MoreProjects:hover,
+.MoreProjects:focus-visible {
+  color: var(--col-5);
+  border-image-source: var(--frame-red);
+  text-decoration: underline;
+}
+.MoreProjects img {
+  width: 3rem;
+  height: 3rem;
+}
+
+@media (max-width: 899px) {
+  .ProjectList {
+    max-width: 40rem;
+    padding: 0 1rem 2.5rem;
+    gap: 2.5rem;
+  }
+}

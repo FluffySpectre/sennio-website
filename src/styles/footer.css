@@ -1,0 +1,12 @@
+.Footer {
+  position: relative;
+  height: var(--footer-height);
+  background-color: var(--col-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.Footer .NavLink {
+  margin-left: 0;
+}

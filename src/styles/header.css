@@ -1,0 +1,107 @@
+/* Header bar with title, menu and links */
+
+.Header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-height);
+  background-color: #222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+}
+
+.header-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 25%;
+  height: calc(100% - 1rem);
+  padding: 0.5rem;
+}
+.header-slot.start {
+  justify-content: flex-start;
+  padding-left: 1rem;
+}
+.header-slot.middle {
+  justify-content: center;
+  width: 50%;
+}
+.header-slot.end {
+  justify-content: flex-end;
+  padding-right: 1rem;
+}
+
+.header-link {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0 0.5rem;
+}
+.header-link:last-child {
+  margin-right: 0;
+}
+
+.header-link img,
+.HamburgerMenu img {
+  width: 100%;
+  height: 100%;
+  image-rendering: crisp-edges;
+}
+
+.TitleText,
+.TitleText:hover {
+  color: var(--col-5);
+}
+
+.TitleCursor {
+  color: var(--col-4);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .TitleCursor {
+    animation: cursor-blink 1.2s step-end infinite;
+  }
+}
+
+@keyframes cursor-blink {
+  60% {
+    opacity: 0;
+  }
+}
+
+.HamburgerMenu {
+  display: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-right: 1rem;
+  padding: 2px;
+}
+
+.PageTitleMobile {
+  display: none;
+}
+
+@media (max-width: 1150px) {
+  .TitleText {
+    display: none;
+  }
+
+  .HamburgerMenu,
+  .PageTitleMobile {
+    display: block;
+  }
+
+  .PageTitleMobile {
+    line-height: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .header-slot,
+  .header-slot.middle {
+    width: 33.3%;
+  }
+}

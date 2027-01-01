@@ -1,0 +1,255 @@
+[
+  {
+    "name": "Verlies",
+    "size": "large",
+    "color": "#4b4c39",
+    "techTags": ["C", "Palm OS"],
+    "description": {
+      "en": "A small roguelike for Palm OS, written in C.",
+      "de": "Ein kleines Roguelike für Palm OS, geschrieben in C."
+    },
+    "play": "https://sennio.itch.io/verlies",
+    "hasPreview": true,
+    "images": 4,
+    "downloads": [
+      {
+        "platform": "Palm OS",
+        "link": "https://sennio.itch.io/verlies#download"
+      }
+    ]
+  },
+  {
+    "name": "A Flicker In The Dark",
+    "size": "medium",
+    "color": "#262626",
+    "techTags": ["Godot 4", "GDScript", "GIMP", "Blender"],
+    "description": {
+      "en": "Created for Ludum Dare 56. The Theme was \"Tiny Creatures\".",
+      "de": "Erstellt für Ludum Dare 56. Das Thema war \"Tiny Creatures\"."
+    },
+    "play": "https://sennio.itch.io/a-flicker-in-the-dark",
+    "hasPreview": true,
+    "downloads": [
+      {
+        "platform": "Sourcecode",
+        "link": "https://github.com/FluffySpectre/ld56"
+      }
+    ]
+  },
+  {
+    "name": "JS-Ants",
+    "size": "medium",
+    "color": "#5f4a2a",
+    "techTags": ["TypeScript", "p5.js", "Node.js", "Blender"],
+    "description": {
+      "en": "Use JavaScript to guide your ants. Earn points by finding food and fighting bugs.",
+      "de": "Steuere Deine Ameisen mit JavaScript. Finde Futter und bekämpfe Käfer, um Punkte zu sammeln."
+    },
+    "hasPreview": true,
+    "play": "/web/js-ants/",
+    "downloads": [
+      {
+        "platform": "Sourcecode",
+        "link": "https://github.com/FluffySpectre/js-ants"
+      }
+    ]
+  },
+  {
+    "name": "UnityEvent-Graph",
+    "size": "large",
+    "color": "#1d4259",
+    "techTags": ["Unity", "C#"],
+    "description": {
+      "en": "A tool to visualize the flow of events in a scene in Unity.\n\nFeatures:\n- Node graph of GameObjects with components containing UnityEvents\n- Highlighting of triggered events (including the number of calls)\n- Event logging",
+      "de": "Ein Tool, um den Ablauf von Events einer Szene in Unity zu visualisieren.\n\nFeatures:\n- Node-Graph von GameObjects mit Komponenten welche UnityEvents enthalten\n- Highlighting von ausgelösten Events (inkl. Anzahl von Calls)\n- Logging von Events"
+    },
+    "hasPreview": true,
+    "downloads": [
+      {
+        "platform": "Sourcecode",
+        "link": "https://github.com/FluffySpectre/unity-event-graph"
+      }
+    ]
+  },
+  {
+    "name": "Ritual Road",
+    "size": "large",
+    "color": "#2a3242",
+    "techTags": ["Godot 4", "GDScript", "Aseprite", "GIMP", "Blender", "Sfxr", "Audacity"],
+    "description": {
+      "en": "Fight the shadows chasing you by collecting runes for rituals. Made for Ludum Dare 55.",
+      "de": "Für Ludum Dare 55 entwickelt. Das Thema war \"Summoning\". Um seine schattenhaften Verfolger abzuschütteln, sammelt man Runen für verschiedene Rituale."
+    },
+    "hasPreview": true,
+    "images": 4,
+    "downloads": [
+      {
+        "platform": "Windows/Mac/Linux",
+        "link": "https://sennio.itch.io/ritual-road"
+      },
+      {
+        "platform": "Sourcecode",
+        "link": "https://github.com/FluffySpectre/ld55"
+      }
+    ]
+  },
+  {
+    "name": "Orbit-Nonsense",
+    "size": "medium",
+    "color": "#24406e",
+    "techTags": ["Godot 4", "GDScript", "Aseprite", "Sfxr"],
+    "description": {
+      "en": "Shoot down alien ships and keep Earth's circular shield intact. My first Godot game, made for Ludum Dare 54.",
+      "de": "Schieß die Alien-Schiffe ab und halte den Schutzring der Erde intakt. Mein erstes Godot-Spiel, entwickelt für Ludum Dare 54."
+    },
+    "play": "https://sennio.itch.io/orbit-nonsense",
+    "hasPreview": true,
+    "downloads": [
+      {
+        "platform": "Sourcecode",
+        "link": "https://github.com/FluffySpectre/ld54"
+      }
+    ]
+  },
+  {
+    "name": "Butterflies",
+    "size": "medium",
+    "color": "#5c2430",
+    "techTags": ["Unity", "C#", "GIMP", "Blender", "Audacity"],
+    "description": {
+      "en": "Butterflies fly peacefully until they don't. Made for Brackeys Game Jam 2024.2 with the theme \"Calm Before the Storm\".",
+      "de": "Schmetterlinge flattern friedlich. Noch. Entstanden beim Brackeys Game Jam 2024.2 zum Thema \"Calm Before the Storm\"."
+    },
+    "play": "https://sennio.itch.io/butterflies",
+    "hasPreview": true,
+    "images": 3,
+    "downloads": [
+      {
+        "platform": "Sourcecode",
+        "link": "https://github.com/FluffySpectre/butterflies"
+      }
+    ]
+  },
+  {
+    "name": "VoxZ",
+    "size": "large",
+    "color": "#2f2858",
+    "techTags": ["Unity", "C#", "Blender", "GIMP"],
+    "description": {
+      "en": "In this zombie FPS you can either play alone, in coop or PvP. Many Weapons and Items, Crafting, Base Building and much more. Currently work in progress.",
+      "de": "In diesem Zombie-Shooter kann man entweder alleine, im Koop oder PvP spielen. Viele Waffen und Items, Crafting, Base Building und vieles mehr. Aktuell noch Work in Progress."
+    },
+    "hasPreview": true,
+    "downloads": [
+      { "platform": "Windows", "link": "/games/voxz/VoxZ_win.zip" },
+      { "platform": "Mac", "link": "/games/voxz/VoxZ_mac.app.zip" }
+    ]
+  },
+  {
+    "name": "PlayInTheLeaves",
+    "size": "small",
+    "color": "#6b3a12",
+    "techTags": ["Godot 4", "GDScript", "Aseprite", "Audacity"],
+    "description": {
+      "en": "Made for Cozy Fall Jam 2023. The title says it all :)",
+      "de": "Entstanden beim Cozy Fall Jam 2023. Der Titel sagt alles :)"
+    },
+    "play": "https://sennio.itch.io/playintheleaves",
+    "hasPreview": true,
+    "images": 1,
+    "downloads": [
+      {
+        "platform": "Sourcecode",
+        "link": "https://github.com/FluffySpectre/playintheleaves"
+      }
+    ]
+  },
+  {
+    "name": "SoccerLoop",
+    "size": "small",
+    "color": "#3c5220",
+    "techTags": ["Unity", "C#", "GIMP"],
+    "description": {
+      "en": "Each new opponent copies your moves from the last round. Made for Ludum Dare 47.",
+      "de": "Jeder neue Gegner macht Deine Spielzüge aus der letzten Runde nach. Entstanden für Ludum Dare 47."
+    },
+    "hasPreview": true,
+    "play": "https://sennio.itch.io/soccer-loop",
+    "downloads": [
+      {
+        "platform": "Sourcecode",
+        "link": "https://github.com/FluffySpectre/ld47"
+      }
+    ]
+  },
+  {
+    "name": "WebRoids",
+    "size": "small",
+    "color": "#303036",
+    "techTags": ["JavaScript", "Sfxr"],
+    "description": {
+      "en": "A remake of the Atari arcade classic in pure JavaScript with gamepad support.",
+      "de": "Ein Remake des Atari-Arcade-Klassikers in JavaScript mit Gamepad-Unterstützung."
+    },
+    "hasPreview": true,
+    "play": "https://sennio.itch.io/webroids",
+    "downloads": [
+      {
+        "platform": "Sourcecode",
+        "link": "https://github.com/FluffySpectre/webroids"
+      }
+    ]
+  },
+  {
+    "name": "Tasky",
+    "size": "small",
+    "color": "#1b4a7d",
+    "techTags": ["JavaScript", "React", "Websockets", "Node.js"],
+    "description": {
+      "en": "A Trello clone based on websockets. Boards can be created and you can work together with others. Implemented as an experiment to get to know websockets.",
+      "de": "Ein Trello-Klon auf Basis von Websockets. Es können Boards erstellt und mit anderen gemeinsam gearbeitet werden. Umgesetzt als ein Experiment um Websockets kennen zu lernen."
+    },
+    "hasPreview": true,
+    "downloads": [
+      {
+        "platform": "Sourcecode",
+        "link": "https://github.com/FluffySpectre/tasky"
+      }
+    ]
+  },
+  {
+    "name": "Wireworld",
+    "size": "small",
+    "color": "#544d0c",
+    "techTags": ["JavaScript"],
+    "description": {
+      "en": "A JavaScript implementation of the WireWorld cellular automaton by Brian Silverman.",
+      "de": "Eine JavaScript-Implementierung des zellulären Automaten WireWorld von Brian Silverman."
+    },
+    "hasPreview": true,
+    "play": "/web/wireworld/",
+    "downloads": [
+      {
+        "platform": "Sourcecode",
+        "link": "https://github.com/FluffySpectre/experiments/blob/master/js/wireworld.html"
+      }
+    ]
+  },
+  {
+    "name": "Harvey",
+    "size": "small",
+    "color": "#6a3324",
+    "techTags": ["C", "KiCad"],
+    "description": {
+      "en": "Harvey is an ATmega32 robot that uses infrared and ultrasonic sensors to avoid obstacles.",
+      "de": "Der ATmega32-Roboter Harvey weicht Hindernissen mithilfe von Infrarot- und Ultraschallsensoren aus."
+    },
+    "hasPreview": false,
+    "downloads": [
+      {
+        "platform": "Sourcecode",
+        "link": "https://github.com/FluffySpectre/atmega32bot"
+      }
+    ]
+  }
+]

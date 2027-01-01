@@ -1,3 +1,6 @@
+# Page for unknown addresses
+ErrorDocument 404 /404.html
+
 # BEGIN Expire headers  
 <IfModule mod_expires.c>  
   # Turn on the module.

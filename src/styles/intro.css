@@ -1,0 +1,59 @@
+/* Home page: the avatar and greeting above the list of projects */
+
+.Intro {
+  box-sizing: border-box;
+  max-width: 76rem; /* same as .ProjectList, so the left edges line up */
+  margin: -0.75rem auto 2rem;
+  padding: 0 1.75rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: left;
+}
+
+/* The avatar is 21 pixels wide. Multiples of that keep it sharp. */
+.Avatar {
+  flex: none;
+  width: 63px;
+  height: 63px;
+  image-rendering: pixelated;
+}
+
+.IntroTitle {
+  margin: 0;
+  font-size: 3.5rem;
+  font-weight: normal;
+  line-height: 1;
+}
+
+.IntroName {
+  color: var(--col-4);
+}
+
+.IntroText {
+  margin: 0.25rem 0 0;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+@media (max-width: 899px) {
+  .Intro {
+    max-width: 40rem;
+    padding: 0 1rem;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 599px) {
+  .Avatar {
+    width: 42px;
+    height: 42px;
+  }
+  .IntroTitle {
+    font-size: 2.5rem;
+  }
+  .IntroText {
+    font-size: 1.5rem;
+  }
+}

@@ -1,105 +1,88 @@
-describe("Last Played Games Page", () => {
-  beforeEach(() => {
-    // Create fixtures directory and sample data if it doesn"t exist
-    cy.writeFile("cypress/fixtures/last_played_games.json", {
-      lastPlayedGames: [
-        {
-          name: "Test Game 1",
-          imageURL: "assets/images/empty_tile.png",
-          playtimePercentage: 80,
-          mostPlayedRecently: true
-        },
-        {
-          name: "Test Game 2",
-          imageURL: "assets/images/empty_tile.png",
-          playtimePercentage: 20,
-          mostPlayedRecently: false
-        }
-      ]
-    }, { log: false });
-  });
+const GAMES_URL = "/website-backend/last_played_games.json";
 
-  it("should display games list container when visiting directly", () => {
-    // Intercept the API call
-    cy.intercept("GET", "**/last_played_games.json", {
-      fixture: "last_played_games.json"
-    }).as("getGames");
-    
-    // Visit the page directly
-    cy.visit("/#/last-played-games");
-    cy.waitForAppReady();
-    
-    // Wait for container to be visible
-    cy.get(".LastPlayedGamesPage", { timeout: 10000 }).should("be.visible");
-    cy.get(".GamesListContainer", { timeout: 10000 }).should("be.visible");
-  });
+describe("Last played games", () => {
+  it("updates the list with the current games", () => {
+    cy.intercept("GET", GAMES_URL, { fixture: "last_played_games.json" }).as("games");
+    cy.visitPage("/last-played-games/");
+    cy.wait("@games");
 
-  it("should display games or skeletons while loading", () => {
-    // Intercept but with a delay to ensure we see skeletons
-    cy.intercept("GET", "**/last_played_games.json", {
-      fixture: "last_played_games.json",
-      delay: 500  // Add a slight delay
-    }).as("getGamesDelayed");
-    
-    cy.visit("/#/last-played-games");
-    cy.waitForAppReady();
-    
-    // Either game items or skeletons should be visible
-    cy.get(".GamesListContainer", { timeout: 10000 }).should("be.visible")
-      .then(($container) => {
-        if ($container.find(".GameItem").length > 0) {
-          cy.get(".GameItem").should("have.length.at.least", 1);
-        } else {
-          cy.get(".GameItemSkeleton").should("have.length.at.least", 1);
-        }
-      });
-    
-    // Wait for data to load
-    cy.wait("@getGamesDelayed");
-  });
-
-  it("should have game images and names when loaded", () => {
-    // Intercept the API call
-    cy.intercept("GET", "**/last_played_games.json", {
-      fixture: "last_played_games.json"
-    }).as("getGames");
-    
-    cy.visit("/#/last-played-games");
-    cy.waitForAppReady();
-    
-    // Wait for the API call to complete
-    cy.wait("@getGames");
-    
-    // Now the container should be visible with game items
-    cy.get(".GamesListContainer", { timeout: 10000 }).should("be.visible");
-    
-    // Check that we have the expected game items
-    cy.get(".GameItem", { timeout: 10000 }).should("have.length", 2);
+    cy.get(".GameItem").should("have.length", 2);
     cy.contains("Test Game 1").should("be.visible");
     cy.contains("Test Game 2").should("be.visible");
-    
-    // Check most played icon
-    cy.get(".GameItem").first().find(".MostPlayedTag").should("be.visible");
+    cy.get(".GameItem").eq(0).find(".MostPlayedTag").should("exist");
+    cy.get(".GameItem").eq(1).find(".MostPlayedTag").should("not.exist");
   });
 
-  it("should navigate to last played games page from projects page", () => {
-    // Intercept the API call
-    cy.intercept("GET", "**/last_played_games.json", {
-      fixture: "last_played_games.json"
-    }).as("getGames");
-    
-    // Start at projects page
-    cy.visit("/");
-    cy.waitForAppReady();
-    
-    // Navigate to last played games
-    cy.contains("Last played").click();
-    
-    // Wait for the API call to complete
-    cy.wait("@getGames");
-    
-    // Container should be visible
-    cy.get(".GamesListContainer", { timeout: 10000 }).should("be.visible");
+  it("shows the latest game on the TV, and others after a click", () => {
+    cy.intercept("GET", GAMES_URL, { fixture: "last_played_games.json" }).as("games");
+    cy.visitPage("/last-played-games/");
+    cy.wait("@games");
+
+    cy.get(".GameTitle").should("have.text", "Test Game 1");
+    cy.get(".LatestLabel").should("be.visible");
+    cy.get(".SteamButton").should("not.be.visible"); // its icon has no Steam id
+
+    cy.contains(".GameItem", "Test Game 2").click().should("have.attr", "aria-pressed", "true");
+    cy.get(".GameItem").eq(0).should("have.attr", "aria-pressed", "false");
+    cy.get(".GameTitle").should("have.text", "Test Game 2");
+    cy.get(".LatestLabel").should("not.be.visible");
+    cy.get(".SteamButton")
+      .should("be.visible")
+      .and("have.attr", "href", "https://store.steampowered.com/app/22300/");
+  });
+
+  it("keeps the chosen game when the list is updated", () => {
+    // The new list only arrives after the click
+    let sendList;
+    const chosenIcon = new Promise((resolve) => (sendList = resolve));
+    cy.intercept("GET", GAMES_URL, async (request) => {
+      const lastPlayedGames = [
+        { name: "New Game", imageURL: "/assets/images/empty_tile.png", mostPlayedRecently: false },
+        { name: "Chosen Game", imageURL: await chosenIcon, mostPlayedRecently: false },
+      ];
+      request.reply({ lastPlayedGames });
+    }).as("games");
+
+    cy.visitPage("/last-played-games/");
+    cy.get(".GameItem").eq(2).click();
+    cy.get(".GameItem .Icon").eq(2).then(([icon]) => sendList(icon.getAttribute("src")));
+    cy.wait("@games");
     cy.get(".GameItem").should("have.length", 2);
+    cy.get(".GameTitle").should("have.text", "Chosen Game");
+  });
+
+  it("cycles through the shelf with the TV controls on a phone", () => {
+    cy.viewport(375, 667);
+    cy.intercept("GET", GAMES_URL, { fixture: "last_played_games.json" }).as("games");
+    cy.visitPage("/de/last-played-games/", { language: "de" });
+    cy.wait("@games");
+
+    cy.get(".GameCounter").should("have.text", "01 / 2");
+    cy.get('button[aria-label="Vorheriges Spiel"]').click();
+    cy.get(".GameCounter").should("have.text", "02 / 2");
+    cy.get(".GameTitle").should("have.text", "Test Game 2");
+    cy.get('.GameItem[aria-pressed="true"]').should("have.length", 1).and("contain", "Test Game 2");
+    cy.get(".SteamButton").should("be.visible");
+
+    cy.get('button[aria-label="Nächstes Spiel"]').click();
+    cy.get(".GameTitle").should("have.text", "Test Game 1");
+    cy.get(".LatestLabel").should("be.visible");
+    cy.get(".SteamButton").should("not.be.visible");
+  });
+
+  it("hides the channel controls for a single game", () => {
+    const game = { name: "One game", imageURL: "/assets/images/empty_tile.png" };
+    cy.intercept("GET", GAMES_URL, { body: { lastPlayedGames: [game] } }).as("games");
+    cy.visitPage("/last-played-games/");
+    cy.wait("@games");
+    cy.get(".GameTitle").should("have.text", game.name);
+    cy.get(".GameControls").should("not.be.visible");
+  });
+
+  it("keeps the games from the page if the update fails", () => {
+    cy.intercept("GET", GAMES_URL, { statusCode: 500 }).as("games");
+    cy.visitPage("/last-played-games/");
+    cy.wait("@games");
+    cy.get(".GameItem").should("have.length.at.least", 1);
   });
 });

@@ -1,16 +1,6 @@
 {
   "lastPlayedGames": [
-    {
-      "name": "Test Game 1",
-      "imageURL": "assets/images/empty_tile.png",
-      "playtimePercentage": 80,
-      "mostPlayedRecently": true
-    },
-    {
-      "name": "Test Game 2",
-      "imageURL": "assets/images/empty_tile.png",
-      "playtimePercentage": 20,
-      "mostPlayedRecently": false
-    }
+    { "name": "Test Game 1", "imageURL": "/assets/images/empty_tile.png", "mostPlayedRecently": true },
+    { "name": "Test Game 2", "imageURL": "/website-backend/icons/22300.jpg", "mostPlayedRecently": false }
   ]
 }

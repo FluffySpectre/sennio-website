@@ -21,15 +21,19 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "24"
-          cache: "npm"
 
       - name: 🔨 Build Project
-        run: |
-          npm install
-          npm run build
+        run: npm run build
+
+      - name: 🔎 Check Project
+        run: npm run check
 
       - name: 📂 Sync files
         uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        env:
+          # Node gives up on an address after 250 ms by default, which is too short
+          # for a slow connection from the GitHub runner to the FTP server.
+          NODE_OPTIONS: "--network-family-autoselection-attempt-timeout=10000"
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USER }}

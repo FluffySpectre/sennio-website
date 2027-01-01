@@ -1,0 +1,58 @@
+/* Menu in the header. On small screens it opens with the hamburger button. */
+
+.NavBar {
+  width: 100%;
+}
+
+.NavLink {
+  margin: 0 0.5rem;
+  user-select: none;
+}
+
+/* The current page is shown as < Page />. The space is always reserved,
+   so the links do not move. */
+.NavLink::before {
+  content: "<\a0";
+}
+.NavLink::after {
+  content: "\a0/>";
+}
+.NavLink:not(.Active)::before,
+.NavLink:not(.Active)::after {
+  visibility: hidden;
+}
+
+.Active,
+.Active:hover {
+  color: var(--col-5);
+}
+
+@media (max-width: 1150px) {
+  .NavBar {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    box-sizing: border-box;
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    row-gap: 1rem;
+    background-color: #222;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+    transition: all 0.25s;
+  }
+
+  .js .NavBar.Hide {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-1rem);
+  }
+
+  /* Without JavaScript the menu cannot be opened, so it is always visible */
+  html:not(.js) .HamburgerMenu {
+    display: none;
+  }
+  html:not(.js) .PagesContainer {
+    padding-top: 13rem;
+  }
+}

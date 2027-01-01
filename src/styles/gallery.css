@@ -1,0 +1,94 @@
+/* Image gallery of a project.
+   It is a row of images that scrolls sideways and stops at each image.
+   The arrows and dots are added by src/effects/gallery.js. */
+
+.ImageGallery {
+  position: relative;
+}
+/* Tapping quickly through the images must not zoom the page on phones.
+   Swiping and pinching still work. Safari doesn't pass this on to elements
+   that scroll, so the track needs it too. */
+.ImageGallery,
+.GalleryTrack {
+  touch-action: manipulation;
+}
+
+.GalleryTrack {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+/* The arrows replace the scrollbar */
+.js .GalleryTrack {
+  scrollbar-width: none;
+}
+
+.GalleryItem {
+  flex: 0 0 100%;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  scroll-snap-align: start;
+}
+
+/* Browsers can drop the poster as soon as play() is called, before the
+   first frame is ready. Keep the same thumbnail behind the video. */
+.Preview {
+  background-size: cover;
+}
+.Preview video {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Keep the thumbnail visible through setup and fade in the first frame.
+   Without autoplay, leave the native player and its controls visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .Preview video {
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .js .Preview video.Started {
+    opacity: 1;
+  }
+}
+
+.GalleryArrow {
+  position: absolute;
+  bottom: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+.GalleryArrow[hidden] {
+  display: none;
+}
+.GalleryArrow.Previous {
+  left: 0;
+}
+.GalleryArrow.Next {
+  right: 0;
+}
+
+.GalleryDots {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 3rem;
+  right: 3rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+.GalleryDots button {
+  box-sizing: border-box;
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0;
+  border: 4px solid var(--col-1-1);
+  border-radius: 0;
+  background-color: var(--col-4);
+  pointer-events: auto;
+}
+.GalleryDots button.Selected {
+  background-color: var(--col-5);
+}

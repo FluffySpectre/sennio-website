@@ -1,50 +1,46 @@
-describe("Internationalization", () => {
-  it("should display English content by default", () => {
-    cy.visit("/");
-    cy.waitForAppReady();
-
-    // Check the title contains English text
+describe("Languages", () => {
+  it("shows English pages in an English browser", () => {
+    cy.visitPage("/", { language: "en-US" });
+    cy.get("html").should("have.attr", "lang", "en");
     cy.contains("Projects").should("be.visible");
-    cy.contains("Last played").should("be.visible");
     cy.contains("More projects on GitHub").should("be.visible");
   });
 
-  it("should display German content when language is set to German", () => {
-    // Set language to German via localStorage before visiting
-    cy.window().then(win => {
-      win.localStorage.setItem("i18nextLng", "de");
-    });
-
-    // Visit page with German already set
-    cy.visit("/");
-    cy.waitForAppReady();
-
-    // Check German translations are shown
+  it("shows German pages in a German browser", () => {
+    cy.visitPage("/", { language: "de-DE" });
+    cy.url().should("match", /\/de\/$/);
     cy.contains("Projekte").should("be.visible");
-    cy.contains("Zuletzt gespielt").should("be.visible");
     cy.contains("Weitere Projekte bei GitHub").should("be.visible");
   });
 
-  it("should maintain language across page navigation", () => {
-    // Set language to German
-    cy.window().then(win => {
-      win.localStorage.setItem("i18nextLng", "de");
-    });
+  it("shows English pages for all other languages", () => {
+    cy.visitPage("/", { language: "fr-FR" });
+    cy.get("html").should("have.attr", "lang", "en");
+  });
 
-    cy.visit("/");
-    cy.waitForAppReady();
+  it("translates shared links to the language of the visitor", () => {
+    cy.visitPage("/#verlies", { language: "de" });
+    cy.url().should("include", "/de/#verlies");
+    cy.contains("Ein kleines Roguelike").should("be.visible");
+  });
 
-    // Navigate to another page
+  it("translates shared German links to English", () => {
+    cy.visitPage("/de/#ritual-road", { language: "en-GB" });
+    cy.url().should("equal", `${Cypress.config("baseUrl")}/#ritual-road`);
+    cy.get("html").should("have.attr", "lang", "en");
+  });
+
+  it("keeps the language when opening other pages", () => {
+    cy.visitPage("/de/", { language: "de" });
     cy.contains("Zuletzt gespielt").click();
-
-    // Should still have German text
-    cy.contains("Zuletzt gespielt").should("be.visible");
-
-    // Navigate back
+    cy.url().should("include", "/de/last-played-games/");
     cy.contains("Projekte").click();
+    cy.url().should("match", /\/de\/$/);
+  });
 
-    // Still German
-    cy.contains("Projekte").should("be.visible");
-    cy.contains("Weitere Projekte bei GitHub").should("be.visible");
+  it("does not forward the 404 page, which only exists once", () => {
+    cy.visitPage("/404.html", { language: "de" });
+    cy.get("h1").should("have.text", "Page not found");
+    cy.url().should("include", "/404.html");
   });
 });
